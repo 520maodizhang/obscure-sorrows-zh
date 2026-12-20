@@ -160,6 +160,81 @@ button{font-family:inherit;cursor:pointer}
 .modal-box .mcat{font-size:12px;color:var(--ink-3);margin-top:22px}
 .modal-box .mcat b{color:var(--gold)}
 
+/* quiz entry card */
+.quiz-entry{max-width:1160px;margin:22px auto 0;padding:0 24px}
+.quiz-entry button{width:100%;display:flex;align-items:center;gap:24px;text-align:left;
+  background:linear-gradient(115deg,#2c2822,#403a30);color:var(--paper);
+  border:1px solid #2c2822;border-radius:12px;padding:26px 30px;transition:.25s cubic-bezier(.2,.7,.2,1)}
+.quiz-entry button:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(44,40,34,.22)}
+.quiz-entry .qe-ic{font-family:var(--serif);font-size:38px;color:var(--gold-soft);line-height:1;flex:none}
+.quiz-entry .qe-tx{flex:1}
+.quiz-entry .qe-k{font-size:11px;letter-spacing:.24em;color:var(--gold-soft);font-weight:600}
+.quiz-entry .qe-t{font-family:var(--serif);font-size:24px;font-weight:700;margin:6px 0 4px;line-height:1.3}
+.quiz-entry .qe-s{font-size:13px;color:#bdb4a2;line-height:1.6}
+.quiz-entry .qe-go{font-size:34px;color:var(--gold-soft);flex:none;transition:transform .25s}
+.quiz-entry button:hover .qe-go{transform:translateX(6px)}
+
+/* quiz overlay */
+.quiz{position:fixed;inset:0;z-index:80;background:var(--paper);display:none;
+  flex-direction:column;overflow:hidden}
+.quiz.on{display:flex;animation:fade .35s ease}
+.q-top{flex:none;height:66px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:20px;padding:0 clamp(20px,5vw,64px)}
+.q-top .q-brand{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.06em}
+.q-top .q-brand .dot{color:var(--gold)}
+.q-top .q-step{margin-left:auto;font-size:12.5px;letter-spacing:.12em;color:var(--ink-3)}
+.q-bar{flex:none;height:2px;background:var(--line)}
+.q-bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s ease}
+.q-body{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center;
+  padding:40px clamp(20px,6vw,72px)}
+.q-inner{width:100%;max-width:760px;margin:auto}
+.q-kicker{font-size:11px;letter-spacing:.26em;color:var(--gold);font-weight:600;margin-bottom:18px}
+.q-h{font-family:var(--serif);font-size:clamp(26px,4.2vw,42px);line-height:1.3;
+  font-weight:700;letter-spacing:-.01em;margin:0 0 8px}
+.q-sub{font-size:14.5px;color:var(--ink-3);margin:0 0 32px;font-family:var(--serif);font-style:italic}
+.q-opts{display:flex;flex-direction:column;gap:12px}
+.q-opt{display:flex;align-items:center;gap:18px;width:100%;text-align:left;
+  background:var(--paper);border:1px solid var(--line);border-radius:11px;
+  padding:19px 24px;font-size:15.5px;color:var(--ink-2);line-height:1.6;
+  transition:.2s cubic-bezier(.2,.7,.2,1)}
+.q-opt:hover:not(:disabled){border-color:var(--gold);background:var(--paper-2);
+  transform:translateX(4px);color:var(--ink)}
+.q-opt:disabled{cursor:default}
+.q-opt.picked{border-color:var(--gold);background:var(--paper-2);color:var(--ink)}
+.q-opt .q-key{font-family:var(--serif);font-size:19px;color:var(--gold);
+  width:26px;flex:none;font-style:italic}
+.q-opt .q-mark{margin-left:auto;color:var(--gold);font-size:18px;opacity:0;transition:.2s}
+.q-opt.picked .q-mark{opacity:1}
+.q-hint{margin-top:26px;font-size:12px;color:var(--ink-3);letter-spacing:.03em}
+
+/* quiz result */
+.q-res{width:100%;max-width:680px;text-align:center;padding:20px 0}
+.q-res .qres-k{font-size:11px;letter-spacing:.26em;color:var(--gold);font-weight:600}
+.q-res .qres-w{font-family:var(--serif);font-size:clamp(44px,8vw,76px);font-style:italic;
+  line-height:1.05;margin:16px 0 6px;word-break:break-word}
+.q-res .qres-zh{font-size:15px;color:var(--gold);letter-spacing:.12em;margin-bottom:26px}
+.q-res .qres-d{font-size:16px;color:var(--ink-2);line-height:1.95;text-align:left;
+  max-width:34em;margin:0 auto}
+.q-res .qres-et{font-family:var(--serif);font-style:italic;color:var(--ink-3);
+  font-size:13.5px;line-height:1.7;margin:20px auto 0;max-width:34em;
+  padding:16px 20px;background:var(--paper-2);border-radius:8px;border-left:2px solid var(--gold-soft);text-align:left}
+.q-res .qres-acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.q-res .qbtn{font-size:13.5px;padding:12px 24px;border-radius:24px;transition:.2s;
+  border:1px solid var(--gold-soft);background:transparent;color:var(--gold)}
+.q-res .qbtn:hover{background:var(--gold);color:#fff}
+.q-res .qbtn.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.q-res .qbtn.solid:hover{background:var(--gold);border-color:var(--gold)}
+.q-res .qres-others{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.q-res .qres-others .ot{font-size:11px;letter-spacing:.2em;color:var(--ink-3);margin-bottom:14px}
+.q-res .qres-others .ow{display:inline-flex;flex-direction:column;align-items:center;gap:2px;
+  margin:0 8px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;
+  background:var(--paper);font-family:var(--serif);font-style:italic;font-size:16px;
+  color:var(--ink);transition:.2s}
+.q-res .qres-others .ow:hover{border-color:var(--gold);color:var(--gold)}
+.q-res .qres-others .ow small{font-family:var(--sans);font-style:normal;font-size:11px;color:var(--gold)}
+.q-loading{text-align:center;font-family:var(--serif);font-style:italic;
+  font-size:22px;color:var(--ink-3);letter-spacing:.04em}
+
 /* footer */
 .foot{border-top:1px solid var(--line);margin-top:60px;padding:44px 24px 60px;
   text-align:center;color:var(--ink-3)}
@@ -180,6 +255,16 @@ button{font-family:inherit;cursor:pointer}
   .featured .dice{position:static;display:inline-block;margin-top:18px}
   .grid{grid-template-columns:1fr}
   .modal-box{padding:34px 24px}
+  .quiz-entry button{gap:16px;padding:22px 20px}
+  .quiz-entry .qe-ic{font-size:30px}
+  .quiz-entry .qe-t{font-size:20px}
+  .quiz-entry .qe-go{font-size:26px}
+  .q-top{padding:0 18px;height:58px}
+  .q-top .q-brand{font-size:18px}
+  .q-body{padding:30px 20px;align-items:flex-start}
+  .q-h{font-size:clamp(24px,6.5vw,32px)}
+  .q-opt{padding:16px 18px;font-size:14.5px;gap:12px}
+  .q-res .qres-d{font-size:15px}
 }
 </style>
 </head>
@@ -221,6 +306,18 @@ button{font-family:inherit;cursor:pointer}
   </button>
 </section>
 
+<div class="quiz-entry">
+  <button id="openQuiz">
+    <span class="qe-ic">✧</span>
+    <span class="qe-tx">
+      <div class="qe-k">A LITTLE QUIZ · 情绪测验</div>
+      <div class="qe-t">不知道从哪个词开始？让词典来读你。</div>
+      <div class="qe-s">几个关于你最近感受的问题，一段无法退出的旅程 —— 最后，你会得到一个属于此刻的词。</div>
+    </span>
+    <span class="qe-go">→</span>
+  </button>
+</div>
+
 <main id="view" class="view"></main>
 
 <footer class="foot">
@@ -233,6 +330,15 @@ button{font-family:inherit;cursor:pointer}
 
 <div class="modal" id="modal">
   <div class="modal-box" id="modalBox"></div>
+</div>
+
+<div class="quiz" id="quiz">
+  <div class="q-top">
+    <div class="q-brand">难名之词<span class="dot">.</span></div>
+    <div class="q-step" id="qStep"></div>
+  </div>
+  <div class="q-bar"><i id="qBar"></i></div>
+  <div class="q-body"><div class="q-inner" id="qInner"></div></div>
 </div>
 
 <script>
@@ -711,7 +817,165 @@ document.getElementById("focusSearch").addEventListener("click",function(){
   setTimeout(function(){var el=document.getElementById("q");if(el)el.focus();},120);
 });
 modal.addEventListener("click",function(e){if(e.target===modal)closeModal();});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!quizOn)closeModal();});
+
+/* ============ 情绪测验 ============ */
+var QUIZ_Q=[
+  {k:"此刻 · 主导的情绪",q:"最近，哪一种感觉最常在你心里出现？",opts:[
+    {t:"忽然意识到，擦肩而过的每个人都有和我一样厚重的一生",s:{sonder:1}},
+    {t:"一种说不清的、甜里带着苦的想念",s:{saudade:1}},
+    {t:"被困在一副身体、一处地方，而世界那么大",s:{onism:1}},
+    {t:"怀念一段我其实从未经历过的旧时光",s:{anemoia:1}}
+  ]},
+  {k:"回望 · 记忆的形状",q:"想到过去，你更常陷入哪一种？",opts:[
+    {t:"想起一个地方，可它也许早回不去了，甚至从未存在",s:{hiraeth:1}},
+    {t:"空荡的走廊、周末的办公室，安静得有些诡异",s:{kenopsia:1}},
+    {t:"想松开手，少在意那些反复咀嚼的旧事",s:{liberosis:1}},
+    {t:"那些美好的东西，正因为会消逝才格外清晰",s:{"mono no aware":1}}
+  ]},
+  {k:"人间 · 与他人的距离",q:"在人群里，你最常被哪一种瞬间击中？",opts:[
+    {t:"和某人对视，忽然想到他也有我一无所知的悲欢",s:{sonder:1}},
+    {t:"在人群里，却觉得自己不属于任何一个地方",s:{hiraeth:1}},
+    {t:"羡慕别人能同时活在许多个地方、许多个版本里",s:{onism:1}},
+    {t:"想念一个再也不会出现的人，甜里带苦",s:{saudade:1}}
+  ]},
+  {k:"向往 · 未竟之事",q:"关于还没发生的事，你心里更多是——",opts:[
+    {t:"向往一段从未属于过我的旧时光",s:{anemoia:1}},
+    {t:"想找一处真正空旷无人的地方，彻底安静",s:{kenopsia:1}},
+    {t:"想把生活轻轻托着，不再死死攥住",s:{liberosis:1}},
+    {t:"看着美好流转，学会坦然目送它的消散",s:{"mono no aware":1}}
+  ]},
+  {k:"独处 · 一个人的地方",q:"独处时，哪个场景最像你？",opts:[
+    {t:"独处时，反复想象陌生人此刻正在做什么",s:{sonder:1}},
+    {t:"雷雨夜待在屋里，想念某个不在身边的人",s:{saudade:1}},
+    {t:"在陌生的城市，忽然想起「家」该是什么样子",s:{hiraeth:1}},
+    {t:"望着夜空，为只能待在一颗星球上而憋闷",s:{onism:1}}
+  ]},
+  {k:"触动 · 心弦的一瞬",q:"最近一次被触动，是因为——",opts:[
+    {t:"一句老歌，把我送回一个我没经历过的年代",s:{anemoia:1}},
+    {t:"散场后的空剧场，那种余音未散的寂静",s:{kenopsia:1}},
+    {t:"看到有人轻轻松松地放下，忽然被触动",s:{liberosis:1}},
+    {t:"樱花飘落的那一瞬，心里轻轻「啊」了一声",s:{"mono no aware":1}}
+  ]}
+];
+var quizOn=false,qIndex=0,qScore={},qPicks=[];
+var quizEl=document.getElementById("quiz");
+var qInner=document.getElementById("qInner");
+var qStep=document.getElementById("qStep");
+var qBar=document.getElementById("qBar");
+
+function findWord(key){
+  var all=DICTS.sorrow.words.concat(DICTS.untrans.words);
+  for(var i=0;i<all.length;i++){
+    if(all[i].w===key)return all[i];
+    if(all[i].w.indexOf(key+" /")===0)return all[i];
+  }
+  for(var j=0;j<all.length;j++){if(all[j].w.indexOf(key)>=0)return all[j];}
+  return null;
+}
+function startQuiz(){
+  quizOn=true;qIndex=0;qScore={};qPicks=[];
+  document.body.style.overflow="hidden";
+  quizEl.classList.add("on");
+  renderQ();
+}
+function renderQ(){
+  var item=QUIZ_Q[qIndex];
+  qStep.textContent="第 "+(qIndex+1)+" / "+QUIZ_Q.length+" 题";
+  qBar.style.width=((qIndex)/QUIZ_Q.length*100)+"%";
+  var opts=item.opts.map(function(o,i){
+    return '<button class="q-opt" data-o="'+i+'"><span class="q-key">'+("ABCD"[i])+'</span>'+
+      '<span>'+escapeHtml(o.t)+'</span><span class="q-mark">✓</span></button>';
+  }).join("");
+  qInner.innerHTML=sanitizeHTML(
+    '<div class="q-kicker">'+escapeHtml(item.k)+'</div>'+
+    '<h2 class="q-h">'+escapeHtml(item.q)+'</h2>'+
+    '<p class="q-sub">Follow the feeling, not the logic.</p>'+
+    '<div class="q-opts">'+opts+'</div>'+
+    '<div class="q-hint">一旦开始，就没有回头路 —— 除非你走到最后。</div>');
+  qInner.querySelectorAll(".q-opt").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(b.disabled)return;
+      chooseOpt(parseInt(b.getAttribute("data-o"),10));
+    });
+  });
+}
+function chooseOpt(oi){
+  var item=QUIZ_Q[qIndex];
+  qInner.querySelectorAll(".q-opt").forEach(function(b){b.disabled=true;});
+  var chosen=qInner.querySelectorAll(".q-opt")[oi];
+  if(chosen)chosen.classList.add("picked");
+  Object.keys(item.opts[oi].s).forEach(function(k){
+    qScore[k]=(qScore[k]||0)+item.opts[oi].s[k];
+  });
+  qPicks.push(Object.keys(item.opts[oi].s)[0]);
+  qBar.style.width=((qIndex+1)/QUIZ_Q.length*100)+"%";
+  setTimeout(function(){
+    qIndex++;
+    if(qIndex<QUIZ_Q.length)renderQ();else renderResult();
+  },420);
+}
+function renderResult(){
+  qStep.textContent="结果 · 属于你的词";
+  qBar.style.width="100%";
+  qInner.innerHTML='<div class="q-loading">正在从词典里寻找属于你的那个词…</div>';
+  setTimeout(function(){
+    var maxScore=0;
+    Object.keys(qScore).forEach(function(k){if(qScore[k]>maxScore)maxScore=qScore[k];});
+    var tied=Object.keys(qScore).filter(function(k){return qScore[k]===maxScore;});
+    // 并列时按最近一次选择的词优先（呼应"最近的感受"）
+    var top=tied[0];
+    for(var t=qPicks.length-1;t>=0;t--){if(tied.indexOf(qPicks[t])>=0){top=qPicks[t];break;}}
+    var ranked=Object.keys(qScore).sort(function(a,b){return qScore[b]-qScore[a];});
+    var win=findWord(top)||findWord("sonder");
+    var others=ranked.slice(1,4).map(function(k){return findWord(k);}).filter(function(x){return x&&x.w!==win.w;});
+    var otherHtml=others.length?('<div class="qres-others"><div class="ot"> ALSO CLOSE TO YOU · 也像你的是</div>'+
+      others.map(function(x){return '<button class="ow" data-w="'+escapeHtml(x.w)+'">'+escapeHtml(x.w)+'<small>'+escapeHtml(x.zh)+'</small></button>';}).join("")+'</div>'):'';
+    qInner.innerHTML=sanitizeHTML(
+      '<div class="q-res">'+
+      '<div class="qres-k">THE WORD THAT FINDS YOU · 找到了你的词</div>'+
+      '<div class="qres-w">'+escapeHtml(win.w)+'</div>'+
+      '<div class="qres-zh">'+escapeHtml(win.zh)+' · '+escapeHtml(win.pos)+'</div>'+
+      '<div class="qres-d">'+escapeHtml(win.d)+'</div>'+
+      '<div class="qres-et">'+escapeHtml(win.et)+'</div>'+
+      '<div class="qres-acts">'+
+        '<button class="qbtn solid" id="qAgain">↻ 再测一次</button>'+
+        '<button class="qbtn" id="qInDict">在词典里看它 →</button>'+
+        '<button class="qbtn" id="qExit">返回首页</button>'+
+      '</div>'+otherHtml+'</div>');
+    document.getElementById("qAgain").addEventListener("click",startQuiz);
+    document.getElementById("qExit").addEventListener("click",exitQuiz);
+    document.getElementById("qInDict").addEventListener("click",function(){
+      var target=null;
+      Object.keys(DICTS).forEach(function(key){
+        DICTS[key].words.forEach(function(x){if(x.w===win.w)target=key;});
+      });
+      var w=win;exitQuiz();
+      if(target){switchTo(target);
+        var idx=DICTS[target].words.indexOf(w);
+        if(idx>=0){state.q=w.w;state.cat="全部";renderView();}
+      }
+    });
+    qInner.querySelectorAll(".ow").forEach(function(b){
+      b.addEventListener("click",function(){
+        var x=findWord(b.getAttribute("data-w"));if(!x)return;
+        var target=null;
+        Object.keys(DICTS).forEach(function(key){
+          DICTS[key].words.forEach(function(y){if(y.w===x.w)target=key;});
+        });
+        exitQuiz();
+        if(target){switchTo(target);state.q=x.w;state.cat="全部";renderView();}
+      });
+    });
+  },900);
+}
+function exitQuiz(){
+  quizOn=false;
+  quizEl.classList.remove("on");
+  document.body.style.overflow="";
+  document.getElementById("top").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("openQuiz").addEventListener("click",startQuiz);
 </script>
 </body>
 </html>
